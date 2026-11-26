@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBMC LP</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Gill Sans", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4e2d2;
+        }
+
+        .navbar {
+            background-color: #102a43;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        }
+        .navbar-brand img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+        }
+        .navbar-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: #e87524;
+            font-weight: bold;
+        }
+        .search {
+            display: flex;
+            gap: 8px;
+        }
+        .search input {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .search button {
+            padding: 6px 14px;
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .search button:hover {
+            background-color: #ffffff;
+            color: #102a43;
+        }
+        main {
+            padding: 20px;
+        }
+        h1, h2 {
+            color: #102a43;
+        }
+        p {
+            line-height: 1.6;
+        }
+        .about {
+            max-width: 900px;
+            margin: 48px auto;
+            padding: 32px;
+            text-align: center;
+            background: #fff8f1;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .about img {
+            display: block;
+            width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            margin: 24px auto;
+            border-radius: 8px;
+        }
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 32px;
+            text-align: left;
+        }
+        .timeline-item {
+            min-width: 0;
+            padding: 14px;
+            background: #fbe4d0;
+            border-left: 4px solid #e87524;
+            border-radius: 8px;
+        }
+        .timeline-item h3 {
+            margin: 0 0 8px;
+            color: #102a43;
+        }
+        .timeline-item p {
+            margin: 0;
+        }
+
+        .members-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 28px;
+        }
+        .member-card {
+            flex: 1 1 250px;
+            max-width: 270px;
+            background: #fbe4d0;
+            border-top: 4px solid #e87524;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        .member-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 8px;
+            margin: 0 0 14px 0;
+        }
+        .role-badge {
+            display: inline-block;
+            background-color: #102a43;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+        .leader-badge {
+            background-color: #e87524;
+        }
+        .member-card h3 {
+            margin: 6px 0 8px;
+            color: #102a43;
+        }
+        .member-card p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+            background-color: #102a43;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .navbar-nav {
+                justify-content: center;
+            }
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a class="navbar-brand" href="index.html">
+            <img src="logo.png" alt="OBMC Logo">
+        </a>
+        <ul class="navbar-nav">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="page2.html">Courses Offer</a></li>
+            <li><a class="nav-link" href="page3.html">Enroll Now</a></li>
+            <li><a class="nav-link" href="page4.html">Contact Us</a></li>
+            <li><a class="nav-link active" href="page5.html">About the Group Member</a></li>
+            <li class="search">
+                <input type="text" placeholder="Search...">
+                <button type="button">Search</button>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="about" aria-labelledby="about-title">
+            <h2 id="about-title">Founders & History</h2>
+            <img src="soliven.png" alt="Oscar Arellano & Dr. Preciosa Soliven">
+            <p>Learn about the rich history of O.B. Montessori Center and the visionaries who founded it.</p>
+            <p>Since 1966, our school has been dedicated to championing the rights of the child by providing an exceptional Montessori education in the Philippines.</p>
+            <p>Our founder, Dr. Preciosa Soliven, was a pioneer in the field of education, committed to nurturing young minds and fostering a love for learning. Her dedication has laid the foundation for a thriving educational community that continues to grow and evolve.</p>
+            <h2>Our Timeline</h2>
+            <div class="timeline" aria-label="O.B. Montessori Center timeline">
+                <article class="timeline-item">
+                    <h3>1966</h3>
+                    <p>The first Montessori School at Syquia Apartments, Malate, Manila</p>
+                </article>
+                <article class="timeline-item">
+                    <h3>1986</h3>
+                    <p>Dr. Soliven represents the Philippines at UNESCO Paris Executive Board.</p>
+                </article>
+                <article class="timeline-item">
+                    <h3>1998</h3>
+                    <p>Las Piñas branch opens.</p>
+                </article>
+                <article class="timeline-item">
+                    <h3>2001</h3>
+                    <p>Soliven D. De-Guzman becomes Chief Operating Officer.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about" aria-labelledby="members-title">
+            <h2 id="members-title">About the Group Members</h2>
+            <p>Meet the ICT 9 students who collaborated to design and build this O.B. Montessori website.</p>
+
+            <div class="members-grid">
+                <article class="member-card">
+                    <img src="mia.png" alt="Mia Ashley Santos">
+                    <span class="role-badge leader-badge">Group Leader</span>
+                    <h3>Mia Ashley Santos</h3>
+                    <p>In charge of creating the Home Page and helping the other members build and polish their pages.</p>
+                </article>
+
+                <article class="member-card">
+                    <img src="gian.png" alt="Gian Binua">
+                    <span class="role-badge">Member</span>
+                    <h3>Gian Binua</h3>
+                    <p>In charge of navigation bar creation and ensuring consistent links across the website.</p>
+                </article>
+
+                <article class="member-card">
+                    <img src="belle.png" alt="Belle Escuadro">
+                    <span class="role-badge">Member</span>
+                    <h3>Belle Escuadro</h3>
+                    <p>In charge of designing and coding the Courses Offer page (Casa to Senior High School).</p>
+                </article>
+
+                <article class="member-card">
+                    <img src="lexi.png" alt="Lexi Austria">
+                    <span class="role-badge">Member</span>
+                    <h3>Lexi Austria</h3>
+                    <p>In charge of creating the About the Group Members page with member photos and roles.</p>
+                </article>
+
+                <article class="member-card">
+                    <img src="amethyst.png" alt="Amethyst Lacson">
+                    <span class="role-badge">Member</span>
+                    <h3>Amethyst Lacson</h3>
+                    <p>In charge of developing the Enroll Now form and the Contact Us page (who made it in the hospital on her dad's laptop).</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+     <footer class="obmc-navy text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-1 fw-bold"> 2026 Operation Brotherhood Montessori Center. All rights reserved.</p>
+            <p class="mb-2 small">Address: 3 Eisenhower St., Greenhills, San Juan City, Metro Manila</p>
+            <a href="page4.html" class="text-warning text-decoration-none">Contact Us</a>
+        </div>
+</body>
+</html>
